@@ -6,8 +6,7 @@ namespace FA_lab_1
     {
         Euclidean,
         Manhattan,
-        Minkowski,
-        Chebyshev
+        Minkowski
     }
 
     public class Point
@@ -57,7 +56,6 @@ namespace FA_lab_1
                 DistanceMetric.Euclidean => Math.Sqrt(dx * dx + dy * dy),
                 DistanceMetric.Manhattan => dx + dy,
                 DistanceMetric.Minkowski => Math.Pow(Math.Pow(dx, _p) + Math.Pow(dy, _p), 1.0 / _p),
-                DistanceMetric.Chebyshev => Math.Max(dx, dy),
                 _ => Math.Sqrt(dx * dx + dy * dy)
             };
         }
@@ -179,11 +177,9 @@ namespace FA_lab_1
                 DistanceMetric.Euclidean => "Евклідова",
                 DistanceMetric.Manhattan => "Манхеттен",
                 DistanceMetric.Minkowski => $"Мінковського (p={_p})",
-                DistanceMetric.Chebyshev => "Чебишева",
                 _ => "Невідома"
             };
         }
-
         public double CalculateWCSS()
         {
             double wcss = 0;
@@ -466,8 +462,7 @@ namespace FA_lab_1
             Console.WriteLine("1. Евклідова");
             Console.WriteLine("2. Манхеттен");
             Console.WriteLine("3. Мінковського");
-            Console.WriteLine("4. Чебишева");
-            Console.Write("Ваш вибір (1-4): ");
+            Console.Write("Ваш вибір (1-3): ");
 
             string choice = Console.ReadLine();
             double p = 2.0;
@@ -477,7 +472,6 @@ namespace FA_lab_1
                 "1" => DistanceMetric.Euclidean,
                 "2" => DistanceMetric.Manhattan,
                 "3" => DistanceMetric.Minkowski,
-                "4" => DistanceMetric.Chebyshev,
                 _ => DistanceMetric.Euclidean
             };
 
